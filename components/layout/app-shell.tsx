@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="ghost" size="icon" className="hidden md:inline-flex" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
             {collapsed ? <PanelLeftOpen className="size-5" aria-hidden="true" /> : <PanelLeftClose className="size-5" aria-hidden="true" />}
           </Button>
-          <div className="ml-auto"><ThemeToggle /></div>
+          <div className="ml-auto flex min-w-0 items-center gap-2">{actions}<ThemeToggle /></div>
         </header>
         <main id="content" className="mx-auto w-full max-w-6xl flex-1 p-4 md:p-8">{children}</main>
       </div>

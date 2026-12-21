@@ -21,7 +21,7 @@ export default function HomePage() {
         <p className="my-6 max-w-xl text-muted">For founders, analysts and small business owners who want clear answers from their data. In development: AI features are not live yet.</p>
         <div className="flex flex-wrap gap-3">
           <Button asChild><Link href="/signup">Create account</Link></Button>
-          <Button asChild variant="ghost"><Link href="/dashboard">Preview with sample data</Link></Button>
+          <Button asChild variant="ghost"><Link href="/dashboard">Open dashboard</Link></Button>
         </div>
       </section>
       <section aria-labelledby="features">

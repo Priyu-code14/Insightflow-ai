@@ -12,8 +12,8 @@ describe("Phase 3", () => {
     expect(growthRate(5, 0)).toBeNull();
   });
 
-  it("keeps the unfinished auth button disabled", () => {
-    render(<AuthCard title="Log in" fields={["email"]} action="Log in" />);
-    expect(screen.getByRole("button", { name: "Log in" }).hasAttribute("disabled")).toBe(true);
+  it("renders an enabled auth button", () => {
+    render(<AuthCard title="Log in" fields={["email"]} submitLabel="Log in" action={async () => ({ message: "" })} />);
+    expect(screen.getByRole("button", { name: "Log in" }).hasAttribute("disabled")).toBe(false);
   });
 });
