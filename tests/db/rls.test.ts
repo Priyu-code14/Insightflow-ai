@@ -41,3 +41,12 @@ describe("row level security", () => {
     await expect(db.query(`insert into projects (workspace_id, name) values ('${workspaceA}', 'x')`)).rejects.toThrow(/row-level security/);
   });
 });
+
+describe("AI rate limit", () => {
+  it("blocks requests over the limit", async () => {
+    await db.exec("reset role;" + readFileSync("supabase/migrations/0002_ai_rate_limit.sql", "utf8"));
+    await actAs(A);
+    const take = async () => (await db.query<{ ok: boolean }>("select take_ai_slot(2) ok")).rows[0]?.ok;
+    expect([await take(), await take(), await take()]).toEqual([true, true, false]);
+  });
+});

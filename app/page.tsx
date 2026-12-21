@@ -18,7 +18,7 @@ export default function HomePage() {
       </nav>
       <section className="py-16">
         <h1 className="max-w-2xl text-4xl font-semibold md:text-5xl">Understand your business without digging through spreadsheets</h1>
-        <p className="my-6 max-w-xl text-muted">For founders, analysts and small business owners who want clear answers from their data. In development: AI features are not live yet.</p>
+        <p className="my-6 max-w-xl text-muted">For founders, analysts and small business owners who want clear answers from their data. In development.</p>
         <div className="flex flex-wrap gap-3">
           <Button asChild><Link href="/signup">Create account</Link></Button>
           <Button asChild variant="ghost"><Link href="/dashboard">Open dashboard</Link></Button>
