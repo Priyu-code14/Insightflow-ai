@@ -31,3 +31,20 @@ export async function takeSlot({ supabase }: Context) {
 }
 
 export const fail = (status: number, message: string) => Response.json({ error: message }, { status });
+
+const busy = (error: unknown) => {
+  const status = (error as { status?: number })?.status;
+  return status === 503 || status === 429;
+};
+
+/** Retries a busy Gemini service (503 or 429) a couple of times. Other errors fail at once. */
+export async function withRetry<T>(call: () => Promise<T>, waitMs = 1000, tries = 3): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await call();
+    } catch (error) {
+      if (attempt >= tries || !busy(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, waitMs * attempt));
+    }
+  }
+}

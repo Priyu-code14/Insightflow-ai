@@ -1,4 +1,4 @@
-import { DEMO, fail, getGemini, reportSchema, systemPrompt, takeSlot } from "@/services/ai";
+import { DEMO, fail, getGemini, reportSchema, systemPrompt, takeSlot, withRetry } from "@/services/ai";
 import { getContext, getSummary } from "@/services/workspace";
 
 export async function POST() {
@@ -11,11 +11,12 @@ export async function POST() {
   let report = { title: "Example report", summary: `${DEMO} No API key is configured.`, highlights: [] as string[], recommendations: [] as string[] };
   if (gemini) {
     try {
-      const result = await gemini.ai.models.generateContent({
+      const systemInstruction = systemPrompt(await getSummary(context));
+      const result = await withRetry(() => gemini.ai.models.generateContent({
         model: gemini.model,
         contents: "Write a report on the latest 30 days. Reply as JSON with keys title, summary, highlights (strings) and recommendations (strings).",
-        config: { systemInstruction: systemPrompt(await getSummary(context)), responseMimeType: "application/json" },
-      });
+        config: { systemInstruction, responseMimeType: "application/json" },
+      }));
       report = reportSchema.parse(JSON.parse(result.text ?? ""));
     } catch (error) {
       console.error("Report generation failed", error instanceof Error ? error.message : "");

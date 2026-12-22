@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DEMO, fail, getGemini, systemPrompt, takeSlot } from "@/services/ai";
+import { DEMO, fail, getGemini, systemPrompt, takeSlot, withRetry } from "@/services/ai";
 import { getContext, getSummary, type Context } from "@/services/workspace";
 
 const body = z.object({ message: z.string().trim().min(1).max(1000) });
@@ -49,14 +49,15 @@ export async function POST(request: Request) {
   const gemini = getGemini();
   let stream;
   try {
-    stream = await gemini?.ai.models.generateContentStream({
+    const systemInstruction = systemPrompt(await getSummary(context));
+    stream = gemini && (await withRetry(() => gemini.ai.models.generateContentStream({
       model: gemini.model,
       contents: [...past, { role: "user" as const, content: question }].map((m) => ({
         role: m.role === "assistant" ? "model" : "user",
         parts: [{ text: m.content }],
       })),
-      config: { systemInstruction: systemPrompt(await getSummary(context)), maxOutputTokens: 2048 },
-    });
+      config: { systemInstruction, maxOutputTokens: 2048 },
+    })));
   } catch (error) {
     console.error("Gemini request failed", error instanceof Error ? error.message : "");
   }
