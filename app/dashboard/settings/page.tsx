@@ -1,18 +1,15 @@
+import { SettingsForm } from "@/components/forms/settings-form";
 import { PageHeader } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { getContext } from "@/services/workspace";
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const context = await getContext();
+  if (!context) return <p>No workspace is linked to this account.</p>;
+  const { data } = await context.supabase.from("profiles").select("full_name, email_notifications").eq("id", context.userId).single();
   return (
     <>
-      <PageHeader title="Settings" note="Saving arrives in Phase 6. The theme button in the top bar works now." />
-      <Card className="max-w-md space-y-4">
-        <label className="block text-sm">Full name
-          <input disabled className="mt-1 h-10 w-full rounded-control border border-border bg-background px-3" />
-        </label>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" disabled /> Email notifications</label>
-        <Button disabled>Save changes</Button>
-      </Card>
+      <PageHeader title="Settings" note="Profile and preferences." />
+      <SettingsForm email={context.email} values={{ full_name: data?.full_name ?? "", email_notifications: data?.email_notifications ?? false }} />
     </>
   );
 }

@@ -11,7 +11,7 @@ export default async function ReportsPage() {
     : { data: null };
   return (
     <>
-      <PageHeader title="Reports" note="Built from sample data. Export arrives in Phase 6." />
+      <PageHeader title="Reports" note="Built from sample data. Download as CSV or Markdown." />
       {context?.canUseAi && <GenerateReport />}
       {!data?.length && <Card><p className="text-muted">No reports yet.</p></Card>}
       <div className="space-y-4">
@@ -25,6 +25,10 @@ export default async function ReportsPage() {
               <p className="mb-2 text-sm text-muted">{String(row.created_at).slice(0, 10)} · {row.is_demo ? "Demo, not AI" : "AI generated"}</p>
               <p>{summary}</p>
               <ul className="mt-2 list-disc pl-5 text-sm">{[...highlights, ...recommendations].map((item, i) => <li key={i}>{item}</li>)}</ul>
+              <p className="mt-3 flex gap-4 text-sm text-primary">
+                <a href={`/api/reports/${row.id}/export?format=csv`}>Download CSV</a>
+                <a href={`/api/reports/${row.id}/export?format=md`}>Download Markdown</a>
+              </p>
             </Card>
           );
         })}

@@ -3,19 +3,31 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { logout } from "@/lib/auth/actions";
+import { switchWorkspace } from "@/lib/actions/workspace";
 import { createClient } from "@/lib/auth/server";
+import { getContext } from "@/services/workspace";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const supabase = await createClient();
   const user = supabase ? (await supabase.auth.getUser()).data.user : null;
   if (!supabase || !user) redirect("/login");
-  const { data } = await supabase.from("workspaces").select("name").limit(1).maybeSingle();
+  const context = await getContext();
+  const { data } = await supabase.from("workspaces").select("id, name, created_by").order("name");
 
   return (
     <AppShell
       actions={
         <>
-          <span className="truncate text-sm text-muted">{data?.name ?? "No workspace"} · {user.email}</span>
+          {(data?.length ?? 0) > 1 ? (
+            <form action={switchWorkspace} className="flex gap-1">
+              <select key={context?.workspaceId} name="workspace" aria-label="Workspace" defaultValue={context?.workspaceId} className="h-10 min-w-0 rounded-control border border-border bg-surface text-sm">
+                {data!.map((w) => <option key={w.id} value={w.id}>{w.name}{w.created_by === user.id ? " (yours)" : " (shared)"}</option>)}
+              </select>
+              <Button type="submit" variant="ghost">Switch</Button>
+            </form>
+          ) : (
+            <span className="truncate text-sm text-muted">{data?.[0]?.name ?? "No workspace"}</span>
+          )}
           <form action={logout}><Button type="submit" variant="ghost">Log out</Button></form>
         </>
       }

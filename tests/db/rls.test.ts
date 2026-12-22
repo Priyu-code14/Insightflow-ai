@@ -50,3 +50,17 @@ describe("AI rate limit", () => {
     expect([await take(), await take(), await take()]).toEqual([true, true, false]);
   });
 });
+
+describe("adding members", () => {
+  it("lets only owners and admins add, and logs it", async () => {
+    const C = "00000000-0000-0000-0000-00000000000c";
+    await db.exec(`reset role; alter table auth.users add column email text; insert into auth.users values ('${C}', '{}', 'c@example.com')`);
+    await db.exec(readFileSync("supabase/migrations/0003_interactions.sql", "utf8"));
+    const add = `select add_member('${workspaceA}', 'c@example.com', 'viewer')`;
+    await actAs(B);
+    await expect(db.query(add)).rejects.toThrow(/not allowed/);
+    await actAs(A);
+    await db.query(add);
+    expect(await count(`activities where action = 'Member added' and workspace_id = '${workspaceA}'`)).toBe(1);
+  });
+});
