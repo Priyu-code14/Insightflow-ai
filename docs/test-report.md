@@ -58,3 +58,7 @@ Status: OPEN. Cause unknown. To be investigated in Phase 8.
 Result: 19 passed, 0 failed, 1 skipped (signup, by design).
 - Date range filter now passes. Change made: link prefetch turned off for the three date links. The failure was in the production build only. Preloading is the suspected cause, which this run supports but does not prove. Run once more to confirm it is stable.
 - Dashboard accessibility (axe) now passes.
+
+## Live site run (22 December 2026)
+
+19 passed, 0 failed, 1 skipped against https://insightflow-ai-amber.vercel.app. An earlier live run had 1 failure (Gemini 503), described in docs/deployment.md.
