@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { getAuthed } from "@/lib/auth/server";
-import { rangeView, summarise } from "@/lib/metrics";
+import { aiFacts, rangeView, summarise } from "@/lib/metrics";
 
 export const getContext = cache(async () => {
   const { supabase, user } = await getAuthed();
@@ -20,7 +20,7 @@ export async function getSummary({ supabase, workspaceId }: Context) {
   const { data, error } = await supabase.from("daily_metrics").select("date, total_users, revenue")
     .eq("workspace_id", workspaceId).order("date", { ascending: false }).limit(180);
   if (error) throw new Error("Could not load metrics");
-  return summarise(data);
+  return { ...summarise(data), facts: aiFacts(data) };
 }
 
 export async function getRange({ supabase, workspaceId }: Context, days: number) {

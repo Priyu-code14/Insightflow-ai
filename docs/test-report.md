@@ -52,3 +52,9 @@ Same failure in all three signed-in runs, including after the test was changed t
 Manual check in development mode: the 90-day view works (users 1,300, revenue $218,850, growth 28.5%, matching the sample data) with no console errors. The automated run uses the production build.
 
 Status: OPEN. Cause unknown. To be investigated in Phase 8.
+
+## Signed-in run 5 (author's machine, after the chart and prefetch changes)
+
+Result: 19 passed, 0 failed, 1 skipped (signup, by design).
+- Date range filter now passes. Change made: link prefetch turned off for the three date links. The failure was in the production build only. Preloading is the suspected cause, which this run supports but does not prove. Run once more to confirm it is stable.
+- Dashboard accessibility (axe) now passes.

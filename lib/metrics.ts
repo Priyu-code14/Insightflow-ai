@@ -41,3 +41,12 @@ export function rangeView(rows: MetricRow[], days: number) {
   const previous = before.length === days ? total(before) : null;
   return { periods, revenue, previous, users: window[0]?.total_users ?? 0, growth: previous === null ? null : growthRate(revenue, previous) };
 }
+
+/** Totals calculated in code, so the AI looks figures up instead of adding them. Rows are newest first. */
+export function aiFacts(rows: MetricRow[]) {
+  const sum = (days: number) => Math.round(rows.slice(0, days).reduce((total, row) => total + Number(row.revenue), 0));
+  const revenue_totals: Record<string, number> = {};
+  for (const days of [30, 60, 90, 120, 150, 180]) if (rows.length >= days) revenue_totals[`last_${days}_days`] = sum(days);
+  const growth = rows.length >= 60 ? growthRate(sum(30), sum(60) - sum(30)) : null;
+  return { latest_total_users: rows[0]?.total_users ?? 0, revenue_totals, growth_last_30_vs_previous_30_percent: growth === null ? null : Number(growth.toFixed(2)) };
+}

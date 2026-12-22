@@ -13,7 +13,7 @@ export function TrendChart({ title, dataKey, data }: { title: string; dataKey: "
       <p className="sr-only">{`${title} went from ${first} in the first period to ${last} in the latest.`}</p>
       <div className="h-64" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data}>
+          <AreaChart data={data} accessibilityLayer={false}>
             <CartesianGrid stroke="var(--border)" vertical={false} />
             <XAxis dataKey="month" stroke="var(--muted)" fontSize={12} />
             <YAxis stroke="var(--muted)" fontSize={12} />

@@ -23,3 +23,15 @@ describe("Phase 6", () => {
     expect(profileSchema.safeParse({ full_name: "a", email_notifications: true }).success).toBe(false);
   });
 });
+
+describe("AI facts", () => {
+  it("calculates totals in code (regression: model once added 4 periods wrongly)", async () => {
+    const { aiFacts } = await import("@/lib/metrics");
+    const rows = Array.from({ length: 180 }, (_, d) => ({ date: "2026-12-01", total_users: 1300 - d * 3, revenue: 1500 + (180 - d) * 6 + (d % 7) * 40 }));
+    const facts = aiFacts(rows);
+    expect(facts.revenue_totals.last_120_days).toBe(281040);
+    expect(facts.revenue_totals.last_180_days).toBe(389140);
+    expect(facts.latest_total_users).toBe(1300);
+    expect(facts.growth_last_30_vs_previous_30_percent).toBeCloseTo(7.18, 2);
+  });
+});

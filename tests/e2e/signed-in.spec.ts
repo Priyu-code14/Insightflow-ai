@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 // These need a dedicated TEST account (with a workspace) in your Supabase project.
@@ -83,4 +84,10 @@ test("signup creates an account", async ({ page, context }) => {
   await page.getByLabel("Password").fill("a-long-test-password");
   await page.getByRole("button", { name: "Sign up" }).click();
   await expect(page).toHaveURL(/\/dashboard$/, { timeout: 20_000 });
+});
+
+test("dashboard has no serious accessibility violations", async ({ page }) => {
+  await expect(page.getByText("Revenue (30 days)")).toBeVisible();
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(result.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
 });

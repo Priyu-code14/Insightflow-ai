@@ -6,7 +6,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "InsightFlow AI",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  title: { default: "InsightFlow AI", template: "%s · InsightFlow AI" },
+  openGraph: { title: "InsightFlow AI", description: "Smart analytics and an AI assistant for your business data.", type: "website" },
   description: "Smart analytics and an AI assistant for your business data.",
 };
 

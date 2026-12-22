@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("public pages", () => {
@@ -47,4 +48,13 @@ test.describe("form validation", () => {
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByLabel("Email")).toHaveJSProperty("validity.valueMissing", true);
   });
+});
+
+test("public pages have no serious accessibility violations", async ({ page }) => {
+  for (const path of ["/", "/login", "/signup", "/forgot-password"]) {
+    await page.goto(path);
+    const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    const serious = result.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${path}: ${v.id}`)).toEqual([]);
+  }
 });
