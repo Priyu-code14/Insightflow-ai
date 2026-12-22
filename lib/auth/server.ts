@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { parseEnv } from "@/lib/env";
 
@@ -20,3 +21,10 @@ export async function createClient() {
     },
   });
 }
+
+/** One login lookup per page request, shared by the layout and the page. */
+export const getAuthed = cache(async () => {
+  const supabase = await createClient();
+  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  return { supabase, user };
+});

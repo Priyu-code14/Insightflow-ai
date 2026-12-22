@@ -1,10 +1,10 @@
 import { cookies } from "next/headers";
-import { createClient } from "@/lib/auth/server";
+import { cache } from "react";
+import { getAuthed } from "@/lib/auth/server";
 import { rangeView, summarise } from "@/lib/metrics";
 
-export async function getContext() {
-  const supabase = await createClient();
-  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+export const getContext = cache(async () => {
+  const { supabase, user } = await getAuthed();
   if (!supabase || !user) return null;
   const { data: rows } = await supabase.from("workspace_members").select("workspace_id, role").eq("user_id", user.id);
   const chosen = (await cookies()).get("workspace")?.value;
@@ -12,7 +12,7 @@ export async function getContext() {
   const data = rows?.find((r) => r.workspace_id === chosen) ?? rows?.find((r) => r.role === "owner") ?? rows?.[0];
   if (!data) return null;
   return { supabase, userId: user.id, email: user.email, role: data.role as string, memberships: rows!.map((r) => r.workspace_id as string), workspaceId: data.workspace_id as string, canUseAi: data.role !== "viewer" };
-}
+});
 
 export type Context = NonNullable<Awaited<ReturnType<typeof getContext>>>;
 

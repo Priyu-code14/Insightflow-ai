@@ -5,3 +5,5 @@ coverage/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+playwright-report/
+test-results/

@@ -4,12 +4,11 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { logout } from "@/lib/auth/actions";
 import { switchWorkspace } from "@/lib/actions/workspace";
-import { createClient } from "@/lib/auth/server";
+import { getAuthed } from "@/lib/auth/server";
 import { getContext } from "@/services/workspace";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const supabase = await createClient();
-  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  const { supabase, user } = await getAuthed();
   if (!supabase || !user) redirect("/login");
   const context = await getContext();
   const { data } = await supabase.from("workspaces").select("id, name, created_by").order("name");
