@@ -17,14 +17,14 @@ export const getContext = cache(async () => {
 export type Context = NonNullable<Awaited<ReturnType<typeof getContext>>>;
 
 export async function getSummary({ supabase, workspaceId }: Context) {
-  const { data, error } = await supabase.from("daily_metrics").select("date, total_users, revenue")
+  const { data, error } = await supabase.from("daily_metrics").select("date, total_users, new_users, revenue")
     .eq("workspace_id", workspaceId).order("date", { ascending: false }).limit(180);
   if (error) throw new Error("Could not load metrics");
   return { ...summarise(data), facts: aiFacts(data) };
 }
 
 export async function getRange({ supabase, workspaceId }: Context, days: number) {
-  const { data, error } = await supabase.from("daily_metrics").select("date, total_users, revenue")
+  const { data, error } = await supabase.from("daily_metrics").select("date, total_users, new_users, revenue")
     .eq("workspace_id", workspaceId).order("date", { ascending: false }).limit(days * 2);
   if (error) throw new Error("Could not load metrics");
   return rangeView(data, days);

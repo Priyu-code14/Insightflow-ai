@@ -1,7 +1,7 @@
 import { growthRate } from "./sample-data";
 
-export type MetricRow = { date: string; total_users: number; revenue: number | string };
-export type Period = { month: string; revenue: number; users: number };
+export type MetricRow = { date: string; total_users: number; new_users?: number; revenue: number | string };
+export type Period = { month: string; revenue: number; users: number; newUsers: number };
 
 /** Rows must be newest first. Uses 30-day periods so part-months do not distort growth. */
 export function summarise(rows: MetricRow[]) {
@@ -12,6 +12,7 @@ export function summarise(rows: MetricRow[]) {
       month: chunk[0]!.date.slice(5),
       revenue: Math.round(chunk.reduce((sum, row) => sum + Number(row.revenue), 0)),
       users: chunk[0]!.total_users,
+      newUsers: chunk.reduce((sum, row) => sum + (row.new_users ?? 0), 0),
     });
   }
   const current = periods.at(-1);
@@ -35,7 +36,7 @@ export function rangeView(rows: MetricRow[], days: number) {
   const periods: Period[] = [];
   for (let i = 0; i < window.length; i += size) {
     const chunk = window.slice(i, i + size);
-    periods.unshift({ month: chunk[0]!.date.slice(5), revenue: total(chunk), users: chunk[0]!.total_users });
+    periods.unshift({ month: chunk[0]!.date.slice(5), revenue: total(chunk), users: chunk[0]!.total_users, newUsers: chunk.reduce((sum, row) => sum + (row.new_users ?? 0), 0) });
   }
   const revenue = total(window);
   const previous = before.length === days ? total(before) : null;
@@ -50,3 +51,5 @@ export function aiFacts(rows: MetricRow[]) {
   const growth = rows.length >= 60 ? growthRate(sum(30), sum(60) - sum(30)) : null;
   return { latest_total_users: rows[0]?.total_users ?? 0, revenue_totals, growth_last_30_vs_previous_30_percent: growth === null ? null : Number(growth.toFixed(2)) };
 }
+
+export type RangeSummary = ReturnType<typeof rangeView>;

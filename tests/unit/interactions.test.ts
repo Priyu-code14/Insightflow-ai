@@ -35,3 +35,11 @@ describe("AI facts", () => {
     expect(facts.growth_last_30_vs_previous_30_percent).toBeCloseTo(7.18, 2);
   });
 });
+
+describe("new users per period", () => {
+  it("adds new users inside each period", async () => {
+    const { rangeView } = await import("@/lib/metrics");
+    const rows = Array.from({ length: 60 }, () => ({ date: "2026-12-01", total_users: 10, new_users: 2, revenue: 1 }));
+    expect(rangeView(rows, 30).periods.reduce((sum, p) => sum + p.newUsers, 0)).toBe(60);
+  });
+});
