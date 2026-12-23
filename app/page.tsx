@@ -1,5 +1,6 @@
 import { BarChart3, Bot, FileText } from "lucide-react";
 import Link from "next/link";
+import { Sparkline } from "@/components/charts/sparkline";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -8,6 +9,7 @@ const features = [
   { icon: Bot, title: "Ask questions", text: "An AI assistant that explains your data in plain language." },
   { icon: FileText, title: "Share reports", text: "Turn a period of results into a written summary." },
 ];
+const sample = [42, 45, 44, 51, 56, 61, 64, 70, 78];
 const plans = [["Starter", "$0", "One workspace"], ["Team", "$19 / month", "Roles for your team"]];
 
 export default function HomePage() {
@@ -22,13 +24,25 @@ export default function HomePage() {
       </nav>
       <section className="relative py-20">
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-1/3 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-        <div className="relative">
-          <h1 className="max-w-2xl text-4xl font-semibold md:text-5xl">Understand your business without digging through spreadsheets</h1>
+        <div className="relative grid items-center gap-10 md:grid-cols-2">
+         <div>
+          <h1 className="text-4xl font-semibold md:text-5xl">Understand your business <span className="bg-linear-to-r from-primary to-primary-2 bg-clip-text text-transparent">without digging through spreadsheets</span></h1>
           <p className="my-6 max-w-xl text-muted">For founders, analysts and small business owners who want clear answers from their data. In development.</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild><Link href="/signup">Create account</Link></Button>
             <Button asChild variant="ghost"><Link href="/dashboard">Open dashboard</Link></Button>
           </div>
+         </div>
+         <Card className="hidden max-w-sm justify-self-center shadow-lg shadow-primary/20 md:block">
+           <p className="text-xs text-muted">Sample preview, not real data</p>
+           <p className="mt-3 text-sm text-muted">Revenue</p>
+           <p className="text-3xl font-semibold">$78,190</p>
+           <Sparkline data={sample} />
+           <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+             <div className="rounded-control bg-primary/10 p-3"><p className="text-muted">Users</p><p className="font-semibold">1,300</p></div>
+             <div className="rounded-control bg-primary/10 p-3"><p className="text-muted">Growth</p><p className="font-semibold text-success">+7.2%</p></div>
+           </div>
+         </Card>
         </div>
       </section>
       <section aria-labelledby="features">
@@ -47,7 +61,7 @@ export default function HomePage() {
         <p className="mb-4 text-sm text-muted">Example plans. There are no payments in this version.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {plans.map(([name, price, detail]) => (
-            <Card key={name} className={name === "Team" ? "border-primary" : undefined}>
+            <Card key={name} className={name === "Team" ? "border-primary shadow-lg shadow-primary/20" : undefined}>
               <h3 className="font-semibold">{name}</h3><p className="my-2 text-3xl">{price}</p><p className="mb-4 text-muted">{detail}</p>
               <Button asChild><Link href="/signup">Choose {name}</Link></Button>
             </Card>

@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { BarChart3, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ export function AppShell({ children, actions }: { children: ReactNode; actions?:
     <div className="flex min-h-dvh">
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:bg-surface focus:p-3">Skip to content</a>
       <aside className={cn("hidden shrink-0 border-r border-border bg-surface transition-[width] duration-200 md:block", collapsed ? "w-18" : "w-64")}>
-        <p className="flex h-16 items-center justify-center border-b border-border font-semibold">{collapsed ? "IF" : "InsightFlow AI"}</p>
+        <p className="flex h-16 items-center justify-center border-b border-border font-semibold"><span className="flex items-center gap-2"><span className="grid size-8 place-items-center rounded-control bg-linear-to-br from-primary to-primary-2 text-primary-foreground"><BarChart3 className="size-5" aria-hidden="true" /></span>{!collapsed && "InsightFlow AI"}</span></p>
         <NavLinks collapsed={collapsed} />
       </aside>
 

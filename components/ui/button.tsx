@@ -8,7 +8,7 @@ const variants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:opacity-90",
+        primary: "bg-linear-to-r from-primary to-primary-2 text-primary-foreground shadow-md shadow-primary/25 hover:opacity-90",
         ghost: "hover:bg-background",
       },
       size: { default: "h-10 px-4", icon: "size-10" },

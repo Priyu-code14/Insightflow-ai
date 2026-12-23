@@ -27,6 +27,6 @@ Every data area has loading ("Loading..." screen), empty ("No messages yet", "No
 ## Accessibility
 Semantic landmarks, labelled form fields, visible focus, keyboard use, text summaries for charts (the charts themselves are hidden from screen readers and not focusable). Automated axe checks (WCAG 2.2 AA) pass on the public pages and the dashboard. In Phase 8 an axe run found a keyboard-focus problem in the chart, which was fixed. Lighthouse on the landing page in Phase 8 (before the visual polish) scored 100 in all four categories on a local build; it was not repeated afterwards.
 
-## Lighthouse after the visual polish (22 December 2026)
+## Visual style update (22 December 2026)
 
-Local production build, public pages only (mobile settings): landing 99/100/100/100, login 100/100/100/100, signup 99/100/100/100 (performance, accessibility, best practices, SEO). The dashboard and the live site were not measured by this run.
+Dark-first (light and dark both supported), with translucent "glass" cards, a violet-to-indigo gradient on buttons, the active menu item and avatar, gradient-filled charts (area, bar and donut) and a soft glow behind the page. Added a second primary colour (--primary-2: #7c3aed light, #a78bfa dark). Everything that shows data uses real database values. The landing-page preview card is labelled "Sample preview, not real data". Axe (WCAG 2.2 AA) found no violations on the landing page and the dashboard layout in both light and dark mode, using stand-in data on a temporary page. The real signed-in dashboard still needs your own test run.

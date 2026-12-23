@@ -17,6 +17,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     <AppShell
       actions={
         <>
+          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-primary to-primary-2 text-sm font-semibold text-primary-foreground">{(user.email ?? "?").charAt(0).toUpperCase()}</span>
           {(data?.length ?? 0) > 1 ? (
             <form action={switchWorkspace} className="flex gap-1">
               <select key={context?.workspaceId} name="workspace" aria-label="Workspace" defaultValue={context?.workspaceId} className="h-10 min-w-0 rounded-control border border-border bg-surface text-sm">

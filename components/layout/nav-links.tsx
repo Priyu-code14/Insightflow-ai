@@ -29,7 +29,7 @@ export function NavLinks({ collapsed = false, onNavigate }: { collapsed?: boolea
             title={collapsed ? label : undefined}
             className={cn(
               "flex h-10 items-center gap-3 rounded-control px-3 text-sm",
-              active ? "bg-primary text-primary-foreground" : "text-muted hover:bg-background hover:text-foreground",
+              active ? "bg-linear-to-r from-primary to-primary-2 text-primary-foreground shadow-md shadow-primary/30" : "text-muted hover:bg-background hover:text-foreground",
               collapsed && "justify-center px-0",
             )}
           >

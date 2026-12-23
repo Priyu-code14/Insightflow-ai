@@ -5,18 +5,18 @@
   color-scheme: light;
   --background: #f8fafc; --surface: #ffffff; --foreground: #0f172a; --muted: #475569;
   --border: #e2e8f0; --primary: #4f46e5; --primary-foreground: #ffffff;
-  --accent: #0d9488; --success: #15803d; --warning: #b45309; --danger: #b91c1c;
+  --primary-2: #7c3aed; --accent: #0d9488; --success: #15803d; --warning: #b45309; --danger: #b91c1c;
 }
 .dark {
   color-scheme: dark;
-  --background: #0b1120; --surface: #111827; --foreground: #f1f5f9; --muted: #94a3b8;
-  --border: #1f2937; --primary: #818cf8; --primary-foreground: #0b1120;
-  --accent: #2dd4bf; --success: #4ade80; --warning: #fbbf24; --danger: #f87171;
+  --background: #080c1a; --surface: #0f1629; --foreground: #f1f5f9; --muted: #94a3b8;
+  --border: #222b45; --primary: #818cf8; --primary-foreground: #0b1120;
+  --primary-2: #a78bfa; --accent: #2dd4bf; --success: #4ade80; --warning: #fbbf24; --danger: #f87171;
 }
 @theme inline {
   --color-background: var(--background); --color-surface: var(--surface);
   --color-foreground: var(--foreground); --color-muted: var(--muted);
-  --color-border: var(--border); --color-primary: var(--primary);
+  --color-border: var(--border); --color-primary: var(--primary); --color-primary-2: var(--primary-2);
   --color-primary-foreground: var(--primary-foreground);
   --color-success: var(--success); --color-warning: var(--warning); --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
@@ -26,7 +26,10 @@
 }
 body {
   color: var(--foreground);
-  background: radial-gradient(900px 420px at 85% -5%, color-mix(in srgb, var(--primary) 12%, transparent), transparent), var(--background);
+  background:
+    radial-gradient(900px 420px at 85% -5%, color-mix(in srgb, var(--primary) 18%, transparent), transparent),
+    radial-gradient(700px 380px at 5% 105%, color-mix(in srgb, var(--accent) 12%, transparent), transparent),
+    var(--background);
   background-attachment: fixed;
 }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

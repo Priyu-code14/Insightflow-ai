@@ -17,16 +17,20 @@ async function login(page: Page) {
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
 }
 
+// While a page streams in, a hidden copy of its text can briefly exist outside the main area.
+// Searching only inside #content avoids matching that copy.
+const content = (page: Page) => page.locator("#content");
+
 test.beforeEach(async ({ page }) => login(page));
 
 test("dashboard shows the four headline figures", async ({ page }) => {
-  for (const label of ["Total users", "Growth rate", "Active projects"]) await expect(page.getByText(label, { exact: true })).toBeVisible();
-  await expect(page.getByText(/^Revenue \(30 days\)$/)).toBeVisible();
+  for (const label of ["Total users", "Growth rate", "Active projects"]) await expect(content(page).getByText(label, { exact: true })).toBeVisible();
+  await expect(content(page).getByText(/^Revenue \(30 days\)$/)).toBeVisible();
 });
 
 test("date range filter changes the dashboard", async ({ page }) => {
   await Promise.all([page.waitForURL(/days=90/), page.getByRole("link", { name: "90 days" }).click()]);
-  await expect(page.getByText("Revenue (90 days)")).toBeVisible();
+  await expect(content(page).getByText("Revenue (90 days)")).toBeVisible();
 });
 
 test("users page searches and shows an empty state", async ({ page }) => {
@@ -87,7 +91,7 @@ test("signup creates an account", async ({ page, context }) => {
 });
 
 test("dashboard has no serious accessibility violations", async ({ page }) => {
-  await expect(page.getByText("Revenue (30 days)")).toBeVisible();
+  await expect(content(page).getByText("Revenue (30 days)")).toBeVisible();
   const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(result.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
 });
