@@ -64,3 +64,7 @@ Result: 19 passed, 0 failed, 1 skipped (signup, by design).
 19 passed, 0 failed, 1 skipped against https://insightflow-ai-amber.vercel.app. An earlier live run had 1 failure (Gemini 503), described in docs/deployment.md.
 
 Repeat run after scoping the test checks to the main content area (author's machine, 22 December 2026): 40 passed, 0 failed (4 tests x 10: public accessibility, dashboard figures, date filter, dashboard accessibility). The original blank-content failure was never explained; it has not recurred since the date buttons became full page loads.
+
+## Full run on the live site after the interface update (22 December 2026)
+
+Tested against https://insightflow-ai-amber.vercel.app. Result: 19 passed, 0 failed, 1 skipped (signup, by design). Includes the date filter, report generation and the dashboard accessibility check in the new dark design.
